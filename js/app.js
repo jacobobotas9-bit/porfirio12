@@ -1,6 +1,6 @@
 // Web de edificio: lee datos.json + generado/*.json y monta la página. Nada propio de una obra en este archivo.
-import { iniciarSecuencia } from "./secuencia.js?v=202612071727";
-import { crearVisor360 } from "./panorama.js?v=202612071727";
+import { iniciarSecuencia } from "./secuencia.js?v=202612071842";
+import { crearVisor360 } from "./panorama.js?v=202612071842";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...hijos) => {
@@ -24,8 +24,11 @@ const IM = await json("generado/imagenes.json").catch(() => ({ imagenes: {} }));
 const P3 = await json("generado/planta3d.json").catch(() => ({}));
 
 document.title = `${D.edificio.nombre} · ${D.edificio.direccion}`;
-// «*palabra*» en un texto de datos.json → <em>palabra</em> (una cursiva por título como mucho; sin HTML en los datos)
-const conCursiva = (t) => String(t ?? "").split(/\*([^*]+)\*/).map((x, i) => (i % 2 ? el("em", {}, x) : x));
+// «*palabra*» en un texto de datos.json → <em>palabra</em> (una cursiva por título como mucho; sin HTML en los datos).
+// Un salto de línea (\n en datos.json) → <br>: el titular de portada en dos líneas siempre (Jacobo, Porfirio 12,
+// 2026-12-07: «que se ponga catorce casas y abajo entre tres calles en un lado y así se puede ver mejor la foto»)
+const conCursiva = (t) => String(t ?? "").split(/\*([^*]+)\*/)
+  .flatMap((x, i) => (i % 2 ? [el("em", {}, x)] : x.split("\n").flatMap((y, j) => (j ? [el("br"), y] : [y]))));
 document.querySelectorAll("[data-campo]").forEach((n) => {
   // lo de datos.json; si no está, la reserva; si tampoco, el texto que trae la plantilla
   const v = campo(D, n.dataset.campo) ?? (n.dataset.reserva ? campo(D, n.dataset.reserva) : null) ?? n.textContent;
@@ -108,6 +111,22 @@ if (!info) $("#despiece").remove();
 const formatoDespiece = info && info.patron.includes("/movil/") ? "movil" : "escritorio";
 const sacarDe = {};
 const datosSacar = (vid) => (sacarDe[vid] ??= json(`generado/sacar_${vid}_${formatoDespiece}.json`).catch(() => null));
+// al llegar al final del despiece se adelanta lo que hace falta para sacar cada vivienda (su json y sus primeros
+// fotogramas), para que al pulsar salga ya (Jacobo, Porfirio 12, 2026-12-07: «le das, hay un ratito y luego sale»)
+function precargarSacar(vids) {
+  let i = 0;
+  const siguiente = () => {
+    if (i >= vids.length) return;
+    datosSacar(vids[i++]).then((s) => {
+      if (!s) return siguiente();
+      const ns = [1, s.fotogramas]; for (let n = 2; n <= Math.min(14, s.fotogramas - 1); n++) ns.push(n);
+      Promise.all(ns.map((n) => new Promise((ok) => {
+        const im = new Image(); im.onload = im.onerror = ok; im.src = s.patron.replace("{n:04d}", String(n).padStart(4, "0"));
+      }))).then(siguiente);
+    });
+  };
+  siguiente(); siguiente();                            // dos a la vez
+}
 // franja de abajo al sacar una vivienda (Jacobo, Porfirio 12, 2026-12-07: «abajo la información que pone siempre de cada
 // vivienda, cada piso, la planta baja y la azotea»): los datos de ESE piso, no los del tipo; «Más información» abre la ficha
 function fichaCorta(vid) {
@@ -121,8 +140,11 @@ function fichaCorta(vid) {
     el("dl", { class: "pie-datos" }, datos.map(([k, x]) => el("div", {}, el("dt", {}, k), el("dd", {}, x)))),
   ];
 }
+// portada con IA (datos.json → animacion.web.portada_ia: true): el fotograma 1 pasado por el filtro,
+// img/despiece/<formato>/0001_ia.webp (optimizar_imagenes.py lo saca de _fotogramas/despiece_<formato>/0001_ia.png)
+const portadaIA = info && D.animacion?.web?.portada_ia ? info.patron.replace("{n:04d}", "0001_ia") : null;
 const secuencia = info ? iniciarSecuencia({
-  seccion: $("#despiece"), info, base: "",
+  seccion: $("#despiece"), info, base: "", portada: portadaIA,
   // desde qué parte del scroll salen los rótulos: con un acercamiento de cámara al final, cuando acaba (datos.json)
   activarDesde: D.animacion?.web?.activar_desde ?? 0.86,
   colorDe: (vid) => colorTipo(zona(vid) ? vid : tipoDeVivienda(vid)),
@@ -132,6 +154,8 @@ const secuencia = info ? iniciarSecuencia({
     return `<b>${v.nombre}</b><span>${t.detallado ? t.nombre + " · " : ""}${m2(v.util)}</span>`;
   },
   incluir: (vid) => !!zona(vid) || !!tipo(tipoDeVivienda(vid))?.detallado,
+  alActivar: () => precargarSacar([...Object.keys(V.viviendas), ...(D.zonas || []).map((z) => z.id)]
+    .filter((vid) => (!!zona(vid) || !!V.viviendas[vid] && !!tipo(tipoDeVivienda(vid))?.detallado))),
   // bajar: el rótulo de una zona, hacia el borde de abajo de su contorno (en Miosotis la azotea, si no, quedaba en el cielo);
   // datos.json → zonas[].rotulo_bajar lo cambia (Porfirio, con la cámara final desde arriba: 0, o cae sobre el ático)
   etiquetar: (vid) => (zona(vid) ? { texto: zona(vid).nombre, destacada: true, bajar: zona(vid).rotulo_bajar ?? 0.45 }
@@ -406,6 +430,15 @@ document.addEventListener("keydown", (e) => {
 });
 if (location.hash && (tipo(location.hash.slice(1)) || zona(location.hash.slice(1)))) abrirFicha(location.hash.slice(1));
 document.body.classList.add("lista");
+
+// «Ver viviendas» de la portada: hace la animación entera hasta el último fotograma, donde se pulsan las viviendas (sin
+// animación, como antes, a la sección de tipos)
+$(".intro .accion.principal")?.addEventListener("click", async (e) => {
+  if (!secuencia) return;
+  e.preventDefault();                                  // aquí mismo: después del await el enlace ya habría saltado
+  const sec = await secuencia;
+  if (sec?.recorrer) sec.recorrer(); else $("#tipos")?.scrollIntoView({ behavior: "smooth" });
+});
 
 // el nombre del edificio, arriba a la izquierda: SIEMPRE a la portada, cerrando lo que haya abierto (ficha, visor, 360,
 // vídeo, vivienda sacada) (Jacobo, Porfirio 12, 2026-12-07: «que te lleve al inicio de la web… eso siempre»)

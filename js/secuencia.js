@@ -13,7 +13,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 // (el scroll queda parado mientras tanto) y después la página baja con normalidad. En escritorio, con el ratón, sigue el scroll.
 export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar, rotular, etiquetar, incluir = () => true, activarDesde = 0.86,
   alejar = 0.86, alejarDesde = 0.8, arriba = 64, destacar = () => null, colorLuz = () => null,
-  automatico = matchMedia("(hover: none) and (pointer: coarse)").matches, duracion = 8 }) {
+  automatico = matchMedia("(hover: none) and (pointer: coarse)").matches, duracion = 8, portada = null, alActivar = () => {} }) {
   const lienzo = seccion.querySelector(".lienzo");
   const resalte = seccion.querySelector(".resalte");
   const intro = seccion.querySelector(".intro");
@@ -41,6 +41,15 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     return im.lista;
   };
   await cargar(1);
+  // portada: el fotograma 1 pasado por el filtro de IA (Jacobo, Porfirio 12, 2026-12-07: «el primer frame, como es el más
+  // importante… el filtro de IA para que quede más bonito»). Se ve al entrar y se funde con los fotogramas de Blender en
+  // los primeros del scroll (hasta `fundePortada`), así no hay salto: el edificio está protegido en la IA y casa exacto.
+  let imPortada = null;
+  if (portada) {
+    imPortada = new Image();
+    await new Promise((ok) => { imPortada.onload = ok; imPortada.onerror = () => { imPortada = null; ok(); }; imPortada.src = base + portada; });
+  }
+  const fundePortada = 1 + Math.max(3, Math.round(N * 0.04));
   const orden = [];
   for (let n = 1; n <= N; n += 10) orden.push(n);
   orden.push(N);
@@ -104,7 +113,7 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     if (typeof pintarResalte === "function") pintarResalte();
   };
 
-  let actual = 1, objetivo = 1, pintado = -1, encima = null;
+  let actual = 1, objetivo = 1, pintado = -1, encima = null, yaActiva = false;
   const fondo = getComputedStyle(document.body).backgroundColor || "rgb(22, 19, 17)";
   const fondoTransparente = fondo.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/, "rgba($1,$2,$3, 0)");
   const progreso = () => {
@@ -140,13 +149,18 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     if (auto.p >= 1) auto.estado = 2;
   };
 
+  let mezclaPintada = -1;
   const pintar = () => {
     const n = Math.round(actual);
-    if (n === pintado) return;
+    const mezcla = imPortada ? 1 - suave(1, fundePortada, actual) : 0;      // cuánto se ve la portada con IA
+    const m = Math.round(mezcla * 40) / 40;
+    if (n === pintado && m === mezclaPintada) return;
     const im = cercana(n);
     if (!im) return;
     enc = encajar(n);
     dibujar(im);
+    if (m > 0) { ctx.globalAlpha = m; ctx.drawImage(imPortada, enc.x, enc.y, enc.w, enc.h); ctx.globalAlpha = 1; }
+    mezclaPintada = m;
     pintado = im.cargada && im === imgs[n] ? n : -1;
     pintarResalte();
   };
@@ -306,7 +320,9 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   capaSacar.hidden = true;
   seccion.querySelector(".pegajoso").append(capaSacar);
   let sac = null;          // { info, imgs, p (0-1), dir (1 sale, -1 vuelve, 0 quieta), t, esperando, pintado }
-  const bloquear = (e) => { if (sac) e.preventDefault(); };
+  // solo sobre la animación: la ficha, el visor, el 360 y el vídeo se abren encima con la vivienda aún sacada y tienen que
+  // poder bajar (Jacobo, Porfirio 12, 2026-12-07: en el móvil la ficha no bajaba y no se veían renders, 360 ni vídeo)
+  const bloquear = (e) => { if (sac && seccion.contains(e.target)) e.preventDefault(); };
   for (const ev of ["wheel", "touchmove"]) window.addEventListener(ev, bloquear, { passive: false });
   window.addEventListener("keydown", (e) => {
     if (!sac) return;
@@ -440,6 +456,7 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
       ctr.clearRect(0, 0, resalte.width, resalte.height);        // fuera el brillo de la azotea: no casaría con los fotogramas
     }
     if (automatico) avanzarAuto(ahora || performance.now());
+    else avanzarRecorrido(ahora || performance.now());
     const p = progreso();
     objetivo = 1 + p * (N - 1);
     actual += (objetivo - actual) * 0.18;               // suave: el fotograma alcanza al scroll sin saltos
@@ -449,11 +466,46 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     intro.style.visibility = p > 0.06 ? "hidden" : "visible";     // los botones de la portada no se pulsan ocultos
     const activa = actual >= activarDesde * N;
     leyenda.hidden = !activa;
-    if (activa !== seccion.classList.contains("activa")) { seccion.classList.toggle("activa", activa); pintarResalte(); }
+    if (activa !== seccion.classList.contains("activa")) {
+      seccion.classList.toggle("activa", activa); pintarResalte();
+      if (activa && !yaActiva) { yaActiva = true; alActivar(); }      // p. ej., adelantar la carga de lo que se pulsa
+    }
     if (!activa && encima) { encima = null; rotulo.hidden = true; }
     pintar();
     requestAnimationFrame(bucle);
   };
+  // «Ver viviendas» de la portada: la animación entera sola, hasta el último fotograma (Jacobo, Porfirio 12, 2026-12-07:
+  // «que si le das al botón de ver viviendas, que haga la animación entera… así la gente que en vez de scrollear le dé al
+  // botón también vea la animación»). En escritorio baja la página por el despiece en `duracion` segundos, con entrada y
+  // salida suaves, esperando a cada fotograma; la rueda, el dedo o una tecla lo cortan y la página queda donde esté.
+  // En táctil es la misma reproducción automática que el primer gesto.
+  let rec = null;
+  const cortarRecorrido = () => { rec = null; };
+  for (const ev of ["wheel", "touchstart", "keydown"]) window.addEventListener(ev, cortarRecorrido, { passive: true });
+  function recorrer() {
+    if (sac) return;
+    if (automatico) {
+      if (auto.estado === 2) auto.p = 0;
+      auto.estado = 1; auto.t = performance.now(); window.scrollTo(0, seccion.offsetTop);
+      return;
+    }
+    const y0 = window.scrollY, y1 = seccion.offsetTop + seccion.offsetHeight - window.innerHeight;
+    if (y1 <= y0) return;
+    rec = { y0, y1, q: 0, t: performance.now() };
+  }
+  const avanzarRecorrido = (ahora) => {
+    if (!rec) return;
+    const dt = Math.min(0.1, (ahora - rec.t) / 1000); rec.t = ahora;
+    const q = Math.min(1, rec.q + dt / duracion);
+    const e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    const y = rec.y0 + (rec.y1 - rec.y0) * e;
+    const n = Math.round(1 + clamp((y - seccion.offsetTop) / (seccion.offsetHeight - window.innerHeight)) * (N - 1));
+    if (!(imgs[n] && imgs[n].cargada)) { cargar(n); return; }          // espera al fotograma: sin saltos
+    rec.q = q;
+    window.scrollTo({ top: y, behavior: "instant" });
+    if (q >= 1) rec = null;
+  };
+
   window.addEventListener("resize", () => { medir(); if (sac) { sac.pintado = -1; colocarCajaSacar(); } });
   medir();
   requestAnimationFrame(bucle);
@@ -461,8 +513,9 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   // vuelta, y en el móvil la animación automática vuelve a esperar el gesto (Jacobo, Porfirio 12, 2026-12-07: «eso siempre»)
   function alInicio() {
     if (sac) terminarSacar();
+    rec = null;
     if (automatico) { auto.estado = 0; auto.p = 0; }
     actual = objetivo = 1; pintado = -1;
   }
-  return { sacar, volver, alInicio };
+  return { sacar, volver, alInicio, recorrer };
 }

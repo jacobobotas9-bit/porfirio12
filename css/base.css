@@ -37,7 +37,11 @@ p { text-wrap: pretty; }
   will-change: opacity, transform; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
 /* velo bajo el titular de portada (se va con él al hacer scroll), para leerlo sobre la ciudad clara del atardecer */
 .intro::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--margen)); width: 100vw; bottom: -8vh; height: calc(100% + 26vh);
-  background: linear-gradient(to top, rgba(12, 10, 9, .62), rgba(12, 10, 9, .25) 60%, transparent); pointer-events: none; }
+  background: linear-gradient(to top, rgba(12, 10, 9, .8), rgba(12, 10, 9, .5) 42%, rgba(12, 10, 9, .18) 72%, transparent);
+  pointer-events: none; }
+/* la cursiva del titular de portada, en el acento claro: el roble normal se perdía entre las fachadas del atardecer
+   (Jacobo, Porfirio 12, 2026-12-07: «tres calles… se camufla demasiado con el fondo y no se ve bien») */
+.intro h1 em { color: var(--acento-claro); }
 .antetitulo { margin: 0 0 1.4em; font-size: var(--etiqueta); font-weight: 500; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; color: var(--tenue); }
 .intro .antetitulo { color: rgba(255, 255, 255, .78); animation: aparecer 1.2s ease both .1s; }
 .intro h1 { font-size: var(--titulo-portada); line-height: .98; color: #fff; animation: aparecer 1.6s cubic-bezier(.2,.7,.2,1) both .25s; }
@@ -190,6 +194,10 @@ section.cierre { padding-bottom: calc(var(--aire) * .7); border-top: 1px solid v
   box-shadow: none; color: var(--punto); font-size: 8px; font-weight: 600; letter-spacing: .02em; display: grid; place-items: center; }
 .punto-360::after { display: none; }
 button.punto { cursor: pointer; padding: 0; }
+/* zona de toque de 44 px alrededor de cada punto, sin cambiar lo que se ve (Jacobo, Porfirio 12, 2026-12-07: en el móvil
+   «no me va a ningún punto»: con 13-22 px el dedo casi nunca acertaba) */
+button.punto::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%;
+  transform: translate(-50%, -50%); }
 .punto-360.pendiente { opacity: .45; }
 .punto.pendiente { opacity: .45; cursor: default; }
 

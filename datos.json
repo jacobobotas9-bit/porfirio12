@@ -828,7 +828,7 @@
   "comparativa_titulo": "Las tres, lado a lado."
  },
  "portada": {
-  "titular": "Catorce casas entre *tres calles*.",
+  "titular": "Catorce casas\nentre *tres calles*.",
   "frase": "Obra nueva en Madrid, entre Porfirio, Nenúfar y Bellver. Áticos con terrazas, un soportal ajardinado y una azotea con swim-spa para todos los vecinos."
  },
  "relato": [
@@ -908,7 +908,8 @@
    ]
   },
   "web": {
-   "activar_desde": 0.97
+   "activar_desde": 0.97,
+   "portada_ia": false
   },
   "luz": "atardecer-noche",
   "atardecer": {

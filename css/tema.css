@@ -19,6 +19,7 @@
   --linea-fuerte: rgba(236, 229, 218, .22);
   --acento: #b8946a;
   --acento-suave: #4f4031;
+  --acento-claro: #efc999;      /* la cursiva del titular de portada, sobre la animación */
 
   /* letra: Cormorant Garamond (títulos y cifras) + Hanken Grotesk (texto), de Google Fonts en index.html */
   --letra: "Hanken Grotesk", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
@@ -83,6 +84,7 @@
   --tenue: #918b84;
   --acento: #c6a27a;
   --acento-suave: #554635;
+  --acento-claro: #f8cb99;
   --linea: rgba(236, 231, 225, 0.11);
   --linea-fuerte: rgba(236, 231, 225, 0.22);
   --cabecera-tinta: #ece7e1;
