@@ -909,7 +909,8 @@
   },
   "web": {
    "activar_desde": 0.97,
-   "portada_ia": true
+   "portada_ia": false,
+   "video_movil": true
   },
   "luz": "atardecer-noche",
   "atardecer": {

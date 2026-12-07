@@ -334,3 +334,14 @@ button.punto::before { content: ""; position: absolute; left: 50%; top: 50%; wid
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; }
   .aparece { opacity: 1; transform: none; } }
+
+/* Móvil fluido (Jacobo, Porfirio 12, 2026-12-07: «en el móvil se satura… que vaya como la seda»). En pantallas táctiles
+   no hay cristal desenfocado: cada desenfoque sobre la animación o el 360 se recalcula en cada fotograma y el móvil no
+   llega. Los fondos ya son casi opacos (.72-.74); el de los botones de la portada sube para que se sigan leyendo. */
+@media (hover: none) and (pointer: coarse) {
+  .accion, .leyenda, .pie-sacar, .boton-vivienda, .visor360 .cerrar, .salas360 { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .accion { background: rgba(22, 19, 17, .55); }
+  .intro { text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
+}
+/* el vídeo de la animación en el móvil (secuencia.js): debajo del lienzo, que lo pinta; el navegador lo da por visible */
+.video-secuencia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }

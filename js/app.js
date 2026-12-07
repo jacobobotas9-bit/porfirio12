@@ -1,6 +1,6 @@
 // Web de edificio: lee datos.json + generado/*.json y monta la página. Nada propio de una obra en este archivo.
-import { iniciarSecuencia } from "./secuencia.js?v=202612071910";
-import { crearVisor360 } from "./panorama.js?v=202612071910";
+import { iniciarSecuencia } from "./secuencia.js?v=202612072020";
+import { crearVisor360 } from "./panorama.js?v=202612072020";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...hijos) => {
@@ -117,12 +117,9 @@ function precargarSacar(vids) {
   let i = 0;
   const siguiente = () => {
     if (i >= vids.length) return;
-    datosSacar(vids[i++]).then((s) => {
+    datosSacar(vids[i++]).then(async (s) => {
       if (!s) return siguiente();
-      const ns = [1, s.fotogramas]; for (let n = 2; n <= Math.min(14, s.fotogramas - 1); n++) ns.push(n);
-      Promise.all(ns.map((n) => new Promise((ok) => {
-        const im = new Image(); im.onload = im.onerror = ok; im.src = s.patron.replace("{n:04d}", String(n).padStart(4, "0"));
-      }))).then(siguiente);
+      (await secuencia).precargar(s).then(siguiente, siguiente);
     });
   };
   siguiente(); siguiente();                            // dos a la vez
@@ -145,6 +142,8 @@ function fichaCorta(vid) {
 const portadaIA = info && D.animacion?.web?.portada_ia ? info.patron.replace("{n:04d}", "0001_ia") : null;
 const secuencia = info ? iniciarSecuencia({
   seccion: $("#despiece"), info, base: "", portada: portadaIA,
+  // en el móvil, la animación y los «sacar» en vídeo (secuencia_a_video.py; datos.json → animacion.web.video_movil)
+  videos: !!D.animacion?.web?.video_movil && formatoDespiece === "movil",
   // desde qué parte del scroll salen los rótulos: con un acercamiento de cámara al final, cuando acaba (datos.json)
   activarDesde: D.animacion?.web?.activar_desde ?? 0.86,
   colorDe: (vid) => colorTipo(zona(vid) ? vid : tipoDeVivienda(vid)),

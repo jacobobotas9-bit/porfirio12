@@ -43,14 +43,18 @@ export function crearVisor360(lienzo) {
   const tam = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
-    if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
-    gl.viewport(0, 0, w, h);
+    if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; gl.viewport(0, 0, w, h); }
   };
+  // solo se repinta si algo cambió: quieta, la 360 no gasta (en el móvil, una pantalla entera 60 veces por segundo
+  // calentaba y frenaba el resto; Porfirio 12, 2026-12-07)
+  let ultima = "";
   const pintar = () => {
     if (!vivo) return;
     if (!arrastre && Math.abs(vYaw) > 1e-4) { yaw += vYaw; vYaw *= 0.85; }   // inercia corta al soltar
     tam();
-    if (listo) {
+    const ahora = `${listo}|${yaw}|${pitch}|${fov}|${lienzo.width}|${lienzo.height}`;
+    if (listo && ahora !== ultima) {
+      ultima = ahora;
       gl.uniform1f(U.yaw, yaw); gl.uniform1f(U.pitch, pitch);
       gl.uniform1f(U.tan, Math.tan((fov * Math.PI) / 360)); gl.uniform1f(U.asp, lienzo.width / lienzo.height);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -83,7 +87,7 @@ export function crearVisor360(lienzo) {
 
   return {
     abrir(src, alListo, mirar = 0, bajar = 0) {     // vista al abrir: grados a la derecha del centro y grados hacia abajo
-      listo = false; yaw = -mirar * Math.PI / 180; pitch = -bajar * Math.PI / 180; vYaw = 0;
+      listo = false; ultima = ""; yaw = -mirar * Math.PI / 180; pitch = -bajar * Math.PI / 180; vYaw = 0;
       fov = lienzo.clientHeight > lienzo.clientWidth ? 100 : 85;   // móvil en vertical: más campo, que se entienda la estancia
       const img = new Image();
       img.onload = () => {

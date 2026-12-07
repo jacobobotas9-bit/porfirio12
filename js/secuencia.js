@@ -13,7 +13,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 // (el scroll queda parado mientras tanto) y después la página baja con normalidad. En escritorio, con el ratón, sigue el scroll.
 export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar, rotular, etiquetar, incluir = () => true, activarDesde = 0.86,
   alejar = 0.86, alejarDesde = 0.8, arriba = 64, destacar = () => null, colorLuz = () => null,
-  automatico = matchMedia("(hover: none) and (pointer: coarse)").matches, duracion = 8, portada = null, alActivar = () => {} }) {
+  automatico = matchMedia("(hover: none) and (pointer: coarse)").matches, duracion = 8, portada = null, alActivar = () => {}, videos = false }) {
   const lienzo = seccion.querySelector(".lienzo");
   const resalte = seccion.querySelector(".resalte");
   const intro = seccion.querySelector(".intro");
@@ -50,11 +50,41 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     await new Promise((ok) => { imPortada.onload = ok; imPortada.onerror = () => { imPortada = null; ok(); }; imPortada.src = base + portada; });
   }
   const fundePortada = 1 + Math.max(3, Math.round(N * 0.04));
-  const orden = [];
-  for (let n = 1; n <= N; n += 10) orden.push(n);
-  orden.push(N);
-  for (let n = 1; n <= N; n++) if (!orden.includes(n)) orden.push(n);
-  (async () => { for (let i = 0; i < orden.length; i += 6) await Promise.all(orden.slice(i, i + 6).map(cargar)); })();
+  const cargarTodo = () => {
+    const orden = [];
+    for (let n = 1; n <= N; n += 10) orden.push(n);
+    orden.push(N);
+    for (let n = 1; n <= N; n++) if (!orden.includes(n)) orden.push(n);
+    (async () => { for (let i = 0; i < orden.length; i += 6) await Promise.all(orden.slice(i, i + 6).map(cargar)); })();
+  };
+
+  // Móvil: la animación va sola, por tiempo, así que se reproduce un vídeo H.264 (secuencia_a_video.py) que el lienzo
+  // pinta encima (Jacobo, Porfirio 12, 2026-12-07: «en el móvil se satura… que vaya como la seda»). 190 webp de
+  // 1080×1620 son ~1,3 GB descodificados, uno a uno en el hilo principal; el vídeo lo descodifica el chip. De webp solo
+  // quedan el primero y el último (los rótulos y el «sacar» parten de él). Si un vídeo no carga, vuelve a los webp.
+  const aVideo = (patron, sufijo = "") => base + patron.replace(/\/\{n:04d\}\.webp$/, sufijo + ".mp4");
+  const urlsVideo = {};
+  // descargado entero (blob): el vídeo arranca al instante y sin cortes, también en Safari, que con `preload` no baja nada
+  const traerVideo = (url) => (urlsVideo[url] ??= fetch(url).then((r) => (r.ok ? r.blob() : null))
+    .then((b) => (b && b.size ? URL.createObjectURL(b) : null)).catch(() => null));
+  const crearVideo = () => {
+    const v = document.createElement("video");
+    v.muted = v.defaultMuted = true; v.playsInline = true; v.preload = "auto";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.className = "video-secuencia";
+    lienzo.before(v);
+    return v;
+  };
+  let usarVideo = !!(automatico && videos), vD = null;
+  if (usarVideo) {
+    vD = crearVideo();
+    cargar(N);
+    traerVideo(aVideo(info.patron)).then((src) => {
+      if (src) { vD.src = src; vD.load(); } else { usarVideo = false; cargarTodo(); }
+    });
+    vD.addEventListener("error", () => { if (usarVideo) { usarVideo = false; cargarTodo(); } });
+  } else cargarTodo();
+  // el vídeo con imagen y en marcha (o recién acabado), para pintarlo en vez de un webp
+  const videoEnMarcha = () => (usarVideo && auto.estado === 1 && vD.readyState >= 2 && vD.currentTime > 0 ? vD : null);
 
   const cercana = (n) => {
     for (let d = 0; d < N; d++) {
@@ -103,17 +133,16 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   };
   const medir = () => {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    for (const c of [lienzo, resalte]) {
-      c.width = Math.round(c.clientWidth * dpr);
-      c.height = Math.round(c.clientHeight * dpr);
-    }
+    const w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
+    if (w === lienzo.width && h === lienzo.height) return;  // el móvil avisa de «resize» al esconder la barra
+    for (const c of [lienzo, resalte]) { c.width = w; c.height = h; }
     cubre = Math.max(lienzo.width / info.ancho, lienzo.height / info.alto);
     enc = encajar(Math.round(actual));
     pintado = -1;
     if (typeof pintarResalte === "function") pintarResalte();
   };
 
-  let actual = 1, objetivo = 1, pintado = -1, encima = null, yaActiva = false;
+  let actual = 1, objetivo = 1, pintado = -1, encima = null, yaActiva = false, pIntro = -1, resalteVacio = false;
   const fondo = getComputedStyle(document.body).backgroundColor || "rgb(22, 19, 17)";
   const fondoTransparente = fondo.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/, "rgba($1,$2,$3, 0)");
   const progreso = () => {
@@ -129,13 +158,15 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     const parar = (e) => { if (auto.estado === 1) e.preventDefault(); };
     const empezar = () => { if (auto.estado === 0) { auto.estado = 1; auto.t = performance.now(); window.scrollTo(0, seccion.offsetTop); } };
     window.addEventListener("touchstart", (e) => { auto.y0 = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener("touchmove", (e) => {
+    // los gestos que se cortan (preventDefault), solo sobre la animación: un «touchmove» no pasivo en toda la ventana obliga
+    // al móvil a esperar al código antes de mover CUALQUIER parte de la página, y el resto de la web va a tirones
+    seccion.addEventListener("touchmove", (e) => {
       if (auto.estado === 0 && auto.y0 !== null && auto.y0 - e.touches[0].clientY > 8 && window.scrollY <= seccion.offsetTop + 10) {
         e.preventDefault(); empezar();
       }
       parar(e);
     }, { passive: false });
-    window.addEventListener("wheel", (e) => { if (auto.estado === 0 && e.deltaY > 0 && window.scrollY <= seccion.offsetTop + 10) { e.preventDefault(); empezar(); } parar(e); }, { passive: false });
+    seccion.addEventListener("wheel", (e) => { if (auto.estado === 0 && e.deltaY > 0 && window.scrollY <= seccion.offsetTop + 10) { e.preventDefault(); empezar(); } parar(e); }, { passive: false });
     window.addEventListener("scroll", () => {            // por si el navegador ya movió la página antes del gesto
       if (auto.estado === 0 && window.scrollY > seccion.offsetTop + 10 && window.scrollY < seccion.offsetTop + window.innerHeight) empezar();
       if (auto.estado === 1) window.scrollTo(0, seccion.offsetTop);
@@ -143,17 +174,36 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   }
   const avanzarAuto = (ahora) => {
     if (auto.estado !== 1) return;
-    const dt = Math.min(0.1, (ahora - auto.t) / 1000); auto.t = ahora;
+    if (usarVideo) {                     // el vídeo manda: su tiempo es el avance; si aún baja, espera en la portada
+      if (vD.paused && !vD.ended && vD.readyState >= 1) {
+        vD.playbackRate = vD.duration ? Math.min(4, Math.max(0.25, vD.duration / duracion)) : 1;
+        vD.play().catch(() => {});
+      }
+      if (vD.readyState >= 2 && vD.duration) auto.p = Math.min(1, vD.currentTime / vD.duration);
+      if (vD.ended) { auto.p = 1; auto.estado = 2; }
+      return;
+    }
+    const dt =Math.min(0.1, (ahora - auto.t) / 1000); auto.t = ahora;
     const p = Math.min(1, auto.p + dt / duracion), n = Math.round(1 + p * (N - 1));
     if (imgs[n] && imgs[n].cargada) auto.p = p; else cargar(n);       // espera al fotograma: lento, pero sin saltos
     if (auto.p >= 1) auto.estado = 2;
   };
 
-  let mezclaPintada = -1;
+  let mezclaPintada = -1, pintadoV = -1;
   const pintar = () => {
     const n = Math.round(actual);
     const mezcla = imPortada ? 1 - suave(1, fundePortada, actual) : 0;      // cuánto se ve la portada con IA
     const m = Math.round(mezcla * 40) / 40;
+    const v = videoEnMarcha();
+    if (v) {                                         // móvil: el fotograma del vídeo, con el mismo encaje que los webp
+      if (n === pintadoV && m === mezclaPintada) return;
+      enc = encajar(n); dibujar(v);
+      if (m > 0) { ctx.globalAlpha = m; ctx.drawImage(imPortada, enc.x, enc.y, enc.w, enc.h); ctx.globalAlpha = 1; }
+      mezclaPintada = m; pintadoV = n; pintado = -1;
+      pintarResalte();
+      return;
+    }
+    pintadoV = -1;
     if (n === pintado && m === mezclaPintada) return;
     const im = cercana(n);
     if (!im) return;
@@ -188,11 +238,15 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   // la vivienda bajo el ratón (o bajo su botón) se marca con su color; los contornos de todas a la vez se cruzan
   // entre plantas y ensucian, así que lo que separa las viviendas son los botones
   function pintarResalte() {
-    ctr.clearRect(0, 0, resalte.width, resalte.height);
-    // con una planta fuera, nada del despiece encima (al cambiar el tamaño volvía la luz del swim-spa sobre los fotogramas)
-    if (seccion.classList.contains("sacando") && !sac?.esperando) return;
-    const cs = contornosDe(Math.round(actual));
     const activa = actual >= activarDesde * N;
+    // durante la animación no hay nada encima: ni borrar la capa ni medir botones en cada fotograma (en el móvil, cada
+    // medida de los 14 botones obliga a recalcular la página)
+    if (!activa && !encima && resalteVacio) return;
+    ctr.clearRect(0, 0, resalte.width, resalte.height);
+    resalteVacio = !activa && !encima && !capaBotones.classList.contains("visible");
+    // con una planta fuera, nada del despiece encima (al cambiar el tamaño volvía la luz del swim-spa sobre los fotogramas)
+    if (seccion.classList.contains("sacando") && !sac?.esperando) { resalteVacio = false; return; }
+    const cs = contornosDe(Math.round(actual));
     const dpr = lienzo.width / (lienzo.clientWidth || 1);
     if (activa)                       // las zonas comunes con brillo fijo, para que se lean sin pasar el ratón
       for (const vid of Object.keys(cs)) {
@@ -319,11 +373,12 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   capaSacar.className = "capa-sacar";
   capaSacar.hidden = true;
   seccion.querySelector(".pegajoso").append(capaSacar);
-  let sac = null;          // { info, imgs, p (0-1), dir (1 sale, -1 vuelve, 0 quieta), t, esperando, pintado }
+  let sac = null;          // { info, imgs, p (0-1), dir (1 sale, -1 vuelve, 0 quieta), t, esperando, pintado, ida, vuelta }
+  let vS = null;           // vídeo del «sacar» en el móvil (uno para todas las viviendas)
   // solo sobre la animación: la ficha, el visor, el 360 y el vídeo se abren encima con la vivienda aún sacada y tienen que
   // poder bajar (Jacobo, Porfirio 12, 2026-12-07: en el móvil la ficha no bajaba y no se veían renders, 360 ni vídeo)
-  const bloquear = (e) => { if (sac && seccion.contains(e.target)) e.preventDefault(); };
-  for (const ev of ["wheel", "touchmove"]) window.addEventListener(ev, bloquear, { passive: false });
+  const bloquear = (e) => { if (sac) e.preventDefault(); };
+  for (const ev of ["wheel", "touchmove"]) seccion.addEventListener(ev, bloquear, { passive: false });
   window.addEventListener("keydown", (e) => {
     if (!sac) return;
     if (e.key === "Escape") volver();
@@ -387,9 +442,12 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     // la animación arranca en el último fotograma del despiece: se termina de llegar a él antes de empezar
     if (automatico) { auto.estado = 2; auto.p = 1; }
     else window.scrollTo({ top: seccion.offsetTop + seccion.offsetHeight - window.innerHeight, behavior: "smooth" });
-    const [a, z] = await Promise.all([cargarSacar(s, 1), cargarSacar(s, datos.fotogramas)]);
+    // móvil: ida y vuelta en vídeo (la vuelta, un vídeo al revés: hacia atrás no se reproduce); sin ellos, los webp
+    const [a, z, ida, vuelta] = await Promise.all([cargarSacar(s, 1), cargarSacar(s, datos.fotogramas),
+      usarVideo && traerVideo(aVideo(datos.patron)), usarVideo && traerVideo(aVideo(datos.patron, "_vuelta"))]);
     if (!a || !z) { terminarSacar(); return false; }      // fotogramas sin subir (render a medias): se abre la ficha
-    for (let n = 2; n < datos.fotogramas; n++) cargarSacar(s, n);
+    if (ida && vuelta) { s.ida = ida; s.vuelta = vuelta; vS ??= crearVideo(); }
+    else for (let n = 2; n < datos.fotogramas; n++) cargarSacar(s, n);
     const caja = document.createElement("div");
     caja.className = "caja-sacar";
     caja.append(...puntos);
@@ -431,6 +489,27 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   };
   function pasoSacar(ahora) {
     const s = sac, M = s.info.fotogramas;
+    if (s.ida) {                                       // móvil con vídeo: su tiempo es el avance
+      if (s.dir) {
+        const src = s.dir === 1 ? s.ida : s.vuelta;
+        if (s.puesto !== src) {
+          s.puesto = src; vS.src = src;
+          const r = Math.max(0.25, Math.min(4, M / 24 / (s.info.duracion || M / 20)));   // 24 fps, como secuencia_a_video.py
+          vS.defaultPlaybackRate = vS.playbackRate = r;
+          vS.play().catch(() => {});
+        }
+        const conImagen = vS.readyState >= 2 && vS.duration && vS.currentTime > 0;
+        if (conImagen) { const q = Math.min(1, vS.currentTime / vS.duration); s.p = s.dir === 1 ? q : 1 - q; }
+        if (vS.ended) s.p = s.dir === 1 ? 1 : 0;
+        const n = Math.round(1 + s.p * (M - 1));
+        if (conImagen && !vS.ended && n !== s.pintado) { enc = encajeSacar(s); dibujar(vS); s.pintado = n; colocarCajaSacar(); }
+      }
+      const n = Math.round(1 + s.p * (M - 1));       // quieta (al final) o recién acabada: el webp exacto
+      if (n !== s.pintado && s.imgs[n] && s.imgs[n].cargada) { enc = encajeSacar(s); dibujar(s.imgs[n]); s.pintado = n; colocarCajaSacar(); }
+      if (s.dir === 1 && s.p >= 1) { s.dir = 0; capaSacar.classList.add("visible"); }
+      if (s.dir === -1 && s.p <= 0) terminarSacar();
+      return;
+    }
     if (s.dir) {
       const dt = Math.min(0.1, (ahora - s.t) / 1000); s.t = ahora;
       const p = clamp(s.p + (s.dir * dt) / (s.info.duracion || M / 20));
@@ -445,7 +524,11 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     if (s.dir === -1 && s.p <= 0) terminarSacar();
   }
 
+  // fuera de la pantalla (leyendo las fichas), el bucle no hace nada: ni medir ni pintar
+  let seVe = true;
+  new IntersectionObserver(([e]) => { seVe = e.isIntersecting; }).observe(seccion);
   const bucle = (ahora) => {
+    if (!seVe && !sac && !rec && auto.estado !== 1) { requestAnimationFrame(bucle); return; }
     if (sac && !sac.esperando) {
       pasoSacar(ahora || performance.now());
       requestAnimationFrame(bucle);
@@ -460,10 +543,13 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     const p = progreso();
     objetivo = 1 + p * (N - 1);
     actual += (objetivo - actual) * 0.18;               // suave: el fotograma alcanza al scroll sin saltos
-    if (Math.abs(objetivo - actual) < 0.05) actual = objetivo;
-    intro.style.opacity = String(clamp(1 - p / 0.06));
-    intro.style.transform = `translateY(${-p * 60}px)`;
-    intro.style.visibility = p > 0.06 ? "hidden" : "visible";     // los botones de la portada no se pulsan ocultos
+    if (Math.abs(objetivo - actual) < 0.05 || videoEnMarcha()) actual = objetivo;    // el vídeo ya va suave
+    if (p !== pIntro) {                                 // solo si cambia: escribir estilos en cada fotograma también cuesta
+      pIntro = p;
+      intro.style.opacity = String(clamp(1 - p / 0.06));
+      intro.style.transform = `translateY(${-p * 60}px)`;
+      intro.style.visibility = p > 0.06 ? "hidden" : "visible";     // los botones de la portada no se pulsan ocultos
+    }
     const activa = actual >= activarDesde * N;
     leyenda.hidden = !activa;
     if (activa !== seccion.classList.contains("activa")) {
@@ -485,7 +571,7 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   function recorrer() {
     if (sac) return;
     if (automatico) {
-      if (auto.estado === 2) auto.p = 0;
+      if (auto.estado === 2) { auto.p = 0; if (usarVideo) { vD.pause(); vD.currentTime = 0; } }
       auto.estado = 1; auto.t = performance.now(); window.scrollTo(0, seccion.offsetTop);
       return;
     }
@@ -515,7 +601,19 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
     if (sac) terminarSacar();
     rec = null;
     if (automatico) { auto.estado = 0; auto.p = 0; }
+    if (usarVideo) { vD.pause(); vD.currentTime = 0; }
     actual = objetivo = 1; pintado = -1;
   }
-  return { sacar, volver, alInicio, recorrer };
+  // adelantar lo que hace falta para sacar una vivienda al momento (app.js, al acabar el despiece): en el móvil con
+  // vídeo, sus dos vídeos y el primer y último webp; si no, los primeros fotogramas
+  function precargar(datos) {
+    const webp = (n) => new Promise((ok) => {
+      const im = new Image(); im.onload = im.onerror = ok; im.src = base + datos.patron.replace("{n:04d}", String(n).padStart(4, "0"));
+    });
+    if (usarVideo) return Promise.all([webp(1), webp(datos.fotogramas), traerVideo(aVideo(datos.patron)), traerVideo(aVideo(datos.patron, "_vuelta"))]);
+    const ns = [1, datos.fotogramas];
+    for (let n = 2; n <= Math.min(14, datos.fotogramas - 1); n++) ns.push(n);
+    return Promise.all(ns.map(webp));
+  }
+  return { sacar, volver, alInicio, recorrer, precargar };
 }
