@@ -1,0 +1,955 @@
+{
+ "edificio": {
+  "nombre": "Porfirio 12",
+  "direccion": "C/ Porfirio 12, Madrid",
+  "descripcion": "Catorce viviendas de obra nueva con fachada a Porfirio, Nenúfar y Bellver. Se entra por un soportal ajardinado y el ascensor sube hasta una azotea con swim-spa para los vecinos.",
+  "datos": [
+   {
+    "etiqueta": "Viviendas",
+    "valor": "14"
+   },
+   {
+    "etiqueta": "Plantas",
+    "valor": "PB + 3 + ático + azotea"
+   },
+   {
+    "etiqueta": "Calles",
+    "valor": "Porfirio, Nenúfar y Bellver"
+   },
+   {
+    "etiqueta": "Altura libre",
+    "valor": "2,50 m"
+   },
+   {
+    "etiqueta": "Azotea",
+    "valor": "Swim-spa, solárium y terraza cubierta"
+   }
+  ],
+  "ref_catastral": "0395543VK4709E",
+  "parcela_m2": 271.52
+ },
+ "fuentes": {
+  "geometria": "../blend/edificio_geom.json",
+  "camaras": "../interiores.py"
+ },
+ "reparto": {
+  "comunes": "PORTAL|CONTADORES|INSTALACIONES|BICICLETAS|TRASTEROS|RESIDUOS|JARDINERA|PAQUETER|PATIO|COMUNIDAD|SOPORTAL|^TR-|VESTIBULO|ESCALERA|TERRAZA CUBIERTA|TERRAZA DESCUBIERTA [56]|SWIM",
+  "no_computa": "^JARDINERA",
+  "viviendas": [
+   {
+    "id": "1A",
+    "nombre": "1º A",
+    "planta": "P1",
+    "zona": [
+     [
+      -5,
+      -5
+     ],
+     [
+      11.4,
+      -5
+     ],
+     [
+      11.4,
+      13.8
+     ],
+     [
+      -5,
+      13.8
+     ]
+    ],
+    "tipo": "A"
+   },
+   {
+    "id": "1B",
+    "nombre": "1º B",
+    "planta": "P1",
+    "zona": [
+     [
+      11.4,
+      -5
+     ],
+     [
+      25,
+      -5
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      11.4,
+      13.8
+     ]
+    ],
+    "tipo": "B"
+   },
+   {
+    "id": "1C",
+    "nombre": "1º C",
+    "planta": "P1",
+    "zona": [
+     [
+      10.2,
+      13.8
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      10.2,
+      30
+     ]
+    ],
+    "tipo": "C"
+   },
+   {
+    "id": "1D",
+    "nombre": "1º D",
+    "planta": "P1",
+    "zona": [
+     [
+      -5,
+      13.8
+     ],
+     [
+      10.2,
+      13.8
+     ],
+     [
+      10.2,
+      30
+     ],
+     [
+      -5,
+      30
+     ]
+    ],
+    "tipo": "D"
+   },
+   {
+    "id": "2A",
+    "nombre": "2º A",
+    "planta": "P2",
+    "zona": [
+     [
+      -5,
+      -5
+     ],
+     [
+      11.4,
+      -5
+     ],
+     [
+      11.4,
+      13.8
+     ],
+     [
+      -5,
+      13.8
+     ]
+    ],
+    "tipo": "A"
+   },
+   {
+    "id": "2B",
+    "nombre": "2º B",
+    "planta": "P2",
+    "zona": [
+     [
+      11.4,
+      -5
+     ],
+     [
+      25,
+      -5
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      11.4,
+      13.8
+     ]
+    ],
+    "tipo": "B"
+   },
+   {
+    "id": "2C",
+    "nombre": "2º C",
+    "planta": "P2",
+    "zona": [
+     [
+      10.2,
+      13.8
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      10.2,
+      30
+     ]
+    ],
+    "tipo": "C"
+   },
+   {
+    "id": "2D",
+    "nombre": "2º D",
+    "planta": "P2",
+    "zona": [
+     [
+      -5,
+      13.8
+     ],
+     [
+      10.2,
+      13.8
+     ],
+     [
+      10.2,
+      30
+     ],
+     [
+      -5,
+      30
+     ]
+    ],
+    "tipo": "D"
+   },
+   {
+    "id": "3A",
+    "nombre": "3º A",
+    "planta": "P3",
+    "zona": [
+     [
+      -5,
+      -5
+     ],
+     [
+      11.4,
+      -5
+     ],
+     [
+      11.4,
+      13.8
+     ],
+     [
+      -5,
+      13.8
+     ]
+    ],
+    "tipo": "A"
+   },
+   {
+    "id": "3B",
+    "nombre": "3º B",
+    "planta": "P3",
+    "zona": [
+     [
+      11.4,
+      -5
+     ],
+     [
+      25,
+      -5
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      11.4,
+      13.8
+     ]
+    ],
+    "tipo": "3B"
+   },
+   {
+    "id": "3C",
+    "nombre": "3º C",
+    "planta": "P3",
+    "zona": [
+     [
+      10.2,
+      13.8
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      10.2,
+      30
+     ]
+    ],
+    "tipo": "C"
+   },
+   {
+    "id": "3D",
+    "nombre": "3º D",
+    "planta": "P3",
+    "zona": [
+     [
+      -5,
+      13.8
+     ],
+     [
+      10.2,
+      13.8
+     ],
+     [
+      10.2,
+      30
+     ],
+     [
+      -5,
+      30
+     ]
+    ],
+    "tipo": "3D"
+   },
+   {
+    "id": "ATA",
+    "nombre": "Ático A",
+    "planta": "AT",
+    "zona": [
+     [
+      -5,
+      -5
+     ],
+     [
+      25,
+      -5
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      -5,
+      13.8
+     ]
+    ],
+    "tipo": "ATA"
+   },
+   {
+    "id": "ATB",
+    "nombre": "Ático B",
+    "planta": "AT",
+    "zona": [
+     [
+      -5,
+      13.8
+     ],
+     [
+      25,
+      13.8
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      -5,
+      30
+     ]
+    ],
+    "tipo": "ATB"
+   }
+  ],
+  "nombres_plantas": {
+   "PB": "Planta baja",
+   "P1": "Planta 1ª",
+   "P2": "Planta 2ª",
+   "P3": "Planta 3ª",
+   "AT": "Ático",
+   "AZ": "Azotea"
+  }
+ },
+ "nombres_estancias": [
+  {
+   "patron": "ACCESO-COCINA-SAL[OÓ]N COMEDOR",
+   "nombre": "Cocina-salón-comedor"
+  },
+  {
+   "patron": "COMEDOR-DORMITORIO",
+   "nombre": "Salón-comedor-dormitorio"
+  },
+  {
+   "patron": "^DORMITORIO",
+   "nombre": "Dormitorio"
+  },
+  {
+   "patron": "^BA[ÑN]O",
+   "nombre": "Baño"
+  },
+  {
+   "patron": "TERRAZA DESCUBIERTA (\\d)",
+   "nombre": "Terraza {1}"
+  },
+  {
+   "patron": "TERRAZA DESCUBIERTA",
+   "nombre": "Terraza"
+  }
+ ],
+ "conteo": {
+  "dormitorios": "^DORMITORIO",
+  "banos": "^BA[ÑN]O",
+  "lavadero": "^$"
+ },
+ "tipos": [
+  {
+   "id": "D",
+   "nombre": "Vivienda D",
+   "resumen": "1 dormitorio, en la esquina de Nenúfar y Bellver",
+   "muestra": "2D",
+   "viviendas": [
+    "1D",
+    "2D"
+   ],
+   "detallado": true,
+   "texto": "Salón y cocina en la esquina noroeste, con balconeras a Nenúfar y a Bellver; dormitorio a Nenúfar y baño completo.",
+   "exterior": "Balcón en la 2ª; en la 1ª, balconeras con antepecho de vidrio",
+   "imagenes": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/pruebas/fotos/D_salon_ia.png"
+    },
+    {
+     "id": "cocina",
+     "pie": "Cocina",
+     "fuente": "../render/pruebas/fotos/D_cocina_ia.png"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/pruebas/fotos/D_dormitorio_ia.png"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/pruebas/fotos/D_bano_ia.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/360/D/salon_360_4096.jpg"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/360/D/dormitorio_360_4096.jpg"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/360/D/bano_360_4096.jpg",
+     "bajar": 15
+    }
+   ],
+   "video": {
+    "pie": "Vídeo recorrido",
+    "fuente": "../render/entrega/video/porfirio12_recorrido_D.mp4",
+    "poster": "../render/entrega/video/porfirio12_recorrido_D_poster.jpg"
+   },
+   "orientacion": "Norte y oeste"
+  },
+  {
+   "id": "ATB",
+   "nombre": "Ático B",
+   "resumen": "1 dormitorio con tres terrazas",
+   "muestra": "ATB",
+   "viviendas": [
+    "ATB"
+   ],
+   "detallado": true,
+   "texto": "Ático retranqueado: salón, cocina y dormitorio se abren a terrazas al norte y al este. Baño con bañera y vestidor.",
+   "exterior": "Terrazas 1, 2 y 3, con pérgola en la 3",
+   "imagenes": [
+    {
+     "id": "salon",
+     "pie": "Salón y cocina",
+     "fuente": "../render/pruebas/fotos/ATB_salon_ia.png"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/pruebas/fotos/ATB_dormitorio_ia.png"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/pruebas/fotos/ATB_bano_ia.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "salon",
+     "pie": "Salón y cocina",
+     "fuente": "../render/entrega/360/ATB/salon_360_4096.jpg"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/360/ATB/dormitorio_360_4096.jpg"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/360/ATB/bano_360_4096.jpg",
+     "bajar": 15
+    }
+   ],
+   "video": {
+    "pie": "Vídeo recorrido",
+    "fuente": "../render/entrega/video/porfirio12_recorrido_ATB.mp4",
+    "poster": "../render/entrega/video/porfirio12_recorrido_ATB_poster.jpg"
+   },
+   "orientacion": "Norte, oeste y este"
+  },
+  {
+   "id": "3B",
+   "nombre": "Estudio 3º B",
+   "resumen": "Estudio con terraza a Porfirio",
+   "muestra": "3B",
+   "viviendas": [
+    "3B"
+   ],
+   "detallado": true,
+   "texto": "Estar, cocina y dormitorio en un mismo espacio abierto, con cocina en L, baño completo y terraza propia a la calle Porfirio.",
+   "exterior": "Terraza descubierta a Porfirio",
+   "imagenes": [
+    {
+     "id": "salon",
+     "pie": "Salón y cocina",
+     "fuente": "../render/pruebas/fotos/3B_salon_ia.png"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Zona de dormir",
+     "fuente": "../render/pruebas/fotos/3B_dormitorio_ia.png"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/pruebas/fotos/3B_bano_ia.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "salon",
+     "pie": "Salón y cocina",
+     "fuente": "../render/entrega/360/3B/salon_360_4096.jpg"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/360/3B/dormitorio_360_4096.jpg"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/360/3B/bano_360_4096.jpg",
+     "bajar": 15
+    }
+   ],
+   "video": {
+    "pie": "Vídeo recorrido",
+    "fuente": "../render/entrega/video/porfirio12_recorrido_3B.mp4",
+    "poster": "../render/entrega/video/porfirio12_recorrido_3B_poster.jpg"
+   },
+   "orientacion": "Sur"
+  },
+  {
+   "id": "A",
+   "nombre": "Vivienda A",
+   "resumen": "1 dormitorio, a Porfirio",
+   "muestra": "2A",
+   "viviendas": [
+    "1A",
+    "2A",
+    "3A"
+   ],
+   "detallado": false
+  },
+  {
+   "id": "B",
+   "nombre": "Vivienda B",
+   "resumen": "1 dormitorio, a Porfirio",
+   "muestra": "2B",
+   "viviendas": [
+    "1B",
+    "2B"
+   ],
+   "detallado": false
+  },
+  {
+   "id": "C",
+   "nombre": "Vivienda C",
+   "resumen": "1 dormitorio, a Nenúfar",
+   "muestra": "2C",
+   "viviendas": [
+    "1C",
+    "2C",
+    "3C"
+   ],
+   "detallado": false
+  },
+  {
+   "id": "3D",
+   "nombre": "3º D",
+   "resumen": "1 dormitorio, en la esquina de Nenúfar y Bellver",
+   "muestra": "3D",
+   "viviendas": [
+    "3D"
+   ],
+   "detallado": false
+  },
+  {
+   "id": "ATA",
+   "nombre": "Ático A",
+   "resumen": "1 dormitorio con terraza y pérgola a Porfirio",
+   "muestra": "ATA",
+   "viviendas": [
+    "ATA"
+   ],
+   "detallado": false
+  }
+ ],
+ "zonas": [
+  {
+   "id": "AZ",
+   "nombre": "Azotea",
+   "rotulo_bajar": 0,
+   "con_articulo": "la azotea",
+   "planta": "AZ",
+   "corte": 3.4,
+   "luces": [
+    {
+     "id": "piscina",
+     "objetos": "^SwimSpa_[0-9]+_agua$",
+     "color": "rgba(80, 215, 235, .55)"
+    }
+   ],
+   "resumen": "Zona común para los vecinos de las catorce viviendas",
+   "texto": "Sobre el ático, la azotea reúne un swim-spa, un solárium con tumbonas, una zona de estar con braseros junto a la celosía y una terraza cubierta, entre jardineras de gramíneas.",
+   "datos": [
+    {
+     "etiqueta": "Swim-spa",
+     "valor": "9,37 m²"
+    },
+    {
+     "etiqueta": "Sobre la calle",
+     "valor": "16 m"
+    },
+    {
+     "etiqueta": "Uso",
+     "valor": "Comunitario"
+    }
+   ],
+   "nota": "Superficies de los planos del proyecto. Acabados y mobiliario, según la propuesta del estudio.",
+   "imagenes": [
+    {
+     "id": "aerea",
+     "pie": "La azotea desde el aire",
+     "fuente": "../render/pruebas/fotos/AZ_aerea_atd_ia.png"
+    },
+    {
+     "id": "swimspa",
+     "pie": "Swim-spa al atardecer",
+     "fuente": "../render/pruebas/fotos/AZ_atardecer_ia.png"
+    },
+    {
+     "id": "general",
+     "pie": "Solárium y swim-spa",
+     "fuente": "../render/pruebas/fotos/AZ_general_atd_ia.png"
+    },
+    {
+     "id": "butacas",
+     "pie": "Zona de estar",
+     "fuente": "../render/pruebas/fotos/AZ_butacas_atd_ia.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "centro",
+     "pie": "Centro de la azotea",
+     "fuente": "../render/entrega/360/AZ/centro_360_4096.jpg"
+    },
+    {
+     "id": "swimspa",
+     "pie": "Junto al swim-spa",
+     "fuente": "../render/entrega/360/AZ/swimspa_360_4096.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PB",
+   "nombre": "Planta baja",
+   "con_articulo": "la planta baja",
+   "planta": "PB",
+   "corte": 2.3,
+   "resumen": "Portal, soportal ajardinado y salón de comunidad",
+   "texto": "Se entra desde Porfirio por un soportal cubierto y ajardinado que se abre al patio. El portal lleva al ascensor, y la planta baja guarda también el salón de comunidad, la paquetería, el cuarto de bicicletas y los trasteros.",
+   "datos": [
+    {
+     "etiqueta": "Soportal",
+     "valor": "34,03 m²"
+    },
+    {
+     "etiqueta": "Portal",
+     "valor": "20,02 m²"
+    },
+    {
+     "etiqueta": "Salón de comunidad",
+     "valor": "17,37 m²"
+    },
+    {
+     "etiqueta": "Trasteros",
+     "valor": "14"
+    }
+   ],
+   "nota": "Superficies de los planos del proyecto. Acabados y mobiliario, según la propuesta del estudio.",
+   "imagenes": [
+    {
+     "id": "soportal",
+     "pie": "Soportal",
+     "fuente": "../render/pruebas/fotos/PB_soportal_ia.png"
+    },
+    {
+     "id": "portal",
+     "pie": "Portal",
+     "fuente": "../render/pruebas/fotos/PB_portal_ia.png"
+    },
+    {
+     "id": "salon",
+     "pie": "Salón de comunidad",
+     "fuente": "../render/pruebas/fotos/PB_salon_ia.png"
+    }
+   ]
+  }
+ ],
+ "calidades": [
+  {
+   "titulo": "Fachada",
+   "texto": "Marcos de revoco blanco liso sobre aislamiento exterior, paneles verticales de madera tecnológica en tono oscuro, casi antracita, balcones con bandeja gris oscuro y barandilla de vidrio, zócalo porcelánico gris antracita."
+  },
+  {
+   "titulo": "Carpintería exterior",
+   "texto": "Aluminio gris; balconeras correderas de dos hojas, con persiana en los dormitorios."
+  },
+  {
+   "titulo": "Vidrio",
+   "texto": "Doble acristalamiento 6/15/4+4, transparente."
+  },
+  {
+   "titulo": "Climatización y agua caliente",
+   "texto": "Aerotermia: unidad interior en el armario de entrada y unidades exteriores en la azotea."
+  },
+  {
+   "titulo": "Techos",
+   "texto": "Altura libre de 2,50 m, falso techo con focos empotrados."
+  },
+  {
+   "titulo": "Suelos",
+   "texto": "Porcelánico imitación roble claro en lamas, continuo, cocina incluida."
+  },
+  {
+   "titulo": "Cocina",
+   "texto": "Abierta al salón; frentes lisos sin tiradores, encimera de cuarzo blanco y electrodomésticos integrados."
+  },
+  {
+   "titulo": "Baños",
+   "texto": "Porcelánico gran formato piedra clara, mueble suspendido de roble, espejo con luz y grifería negra."
+  },
+  {
+   "titulo": "Zonas comunes",
+   "texto": "Soportal ajardinado, portal, ascensor hasta la azotea, salón de comunidad, paquetería, bicicletas, trasteros y azotea con swim-spa."
+  }
+ ],
+ "calidades_cortas": [
+  "Fachada",
+  "Carpintería exterior",
+  "Vidrio",
+  "Climatización y agua caliente",
+  "Suelos",
+  "Cocina",
+  "Baños"
+ ],
+ "comparador": {
+  "filas": [
+   {
+    "clave": "util",
+    "etiqueta": "Superficie útil interior"
+   },
+   {
+    "clave": "exterior",
+    "etiqueta": "Terraza o balcón"
+   },
+   {
+    "clave": "dormitorios",
+    "etiqueta": "Dormitorios"
+   },
+   {
+    "clave": "banos",
+    "etiqueta": "Baños"
+   },
+   {
+    "clave": "planta",
+    "etiqueta": "Plantas"
+   },
+   {
+    "clave": "orientacion",
+    "etiqueta": "Orientación"
+   }
+  ]
+ },
+ "textos": {
+  "tipos_titulo": "Cada vivienda, *su* luz.",
+  "comparativa_titulo": "Las tres, lado a lado."
+ },
+ "portada": {
+  "titular": "Catorce casas entre *tres calles*.",
+  "frase": "Obra nueva en Madrid, entre Porfirio, Nenúfar y Bellver. Áticos con terrazas, un soportal ajardinado y una azotea con swim-spa para todos los vecinos."
+ },
+ "relato": [
+  {
+   "titulo": "Luz por *tres* lados.",
+   "texto": "Las viviendas se abren a Porfirio, al sur, y a Nenúfar, al norte; las de la esquina miran también a Bellver.",
+   "imagen": {
+    "tipo": "D",
+    "id": "salon"
+   }
+  },
+  {
+   "titulo": "El ático vive *fuera*.",
+   "texto": "Los dos áticos se retiran de la fachada y ganan terrazas casi tan grandes como la casa.",
+   "cifra": "38,93 m²",
+   "comparacion": "de terrazas en el ático B, para 45,04 m² de casa por dentro.",
+   "imagen": {
+    "tipo": "ATB",
+    "id": "terraza"
+   }
+  },
+  {
+   "titulo": "Un estudio con *su* terraza.",
+   "texto": "En la tercera planta, el estudio B reúne estar, cocina y dormitorio en un espacio abierto que sale a su propia terraza sobre Porfirio.",
+   "cifra": "10,18 m²",
+   "comparacion": "de terraza descubierta, que suma más de un cuarto a los 36,62 m² interiores.",
+   "imagen": {
+    "tipo": "3B",
+    "id": "terraza"
+   }
+  },
+  {
+   "titulo": "El agua, en lo *alto* de la casa.",
+   "texto": "Swim-spa, solárium y terraza cubierta sobre el último piso, para los vecinos de las catorce viviendas.",
+   "cifra": "9,37 m²",
+   "comparacion": "de swim-spa para nadar a contracorriente, con Madrid alrededor.",
+   "ficha": "AZ",
+   "imagen": {
+    "tipo": "AZ",
+    "id": "aerea",
+    "encuadre": "50% 50%"
+   }
+  }
+ ],
+ "animacion": {
+  "camara": {
+   "despiece": [
+    -43.65,
+    -36.2,
+    50
+   ],
+   "control_subida": [
+    -11.65,
+    -41.2,
+    55
+   ]
+  },
+  "mira": {
+   "despiece": [
+    8.35,
+    12.1,
+    19
+   ]
+  },
+  "fotogramas": 150,
+  "tramo_final": {
+   "fotogramas": 40,
+   "camara": [
+    -20.76,
+    -34.28,
+    73.76
+   ],
+   "mira": [
+    8.35,
+    12.1,
+    19
+   ]
+  },
+  "web": {
+   "activar_desde": 0.97
+  },
+  "luz": "atardecer-noche",
+  "atardecer": {
+   "elev": 4.0,
+   "sol": 1.6,
+   "sol_color": [
+    1.0,
+    0.4,
+    0.16
+   ],
+   "cielo": 1.0,
+   "cielo_fuerza": 2.4,
+   "exposicion": 0.1,
+   "desde": 0.15,
+   "hasta": 0.75,
+   "bruma": 0.5,
+   "bruma_color": [
+    1.0,
+    0.55,
+    0.38
+   ]
+  },
+  "fachadas_entorno": "pintadas",
+  "pintura_entorno": {
+   "color": [
+    0.62,
+    0.58,
+    0.53
+   ],
+   "mezcla": 0.85
+  }
+ },
+ "contacto": {
+  "linea": "Planos, calidades y disponibilidad, a petición. Datos de contacto de venta: próximamente."
+ },
+ "colores_tipo": {
+  "D": "#7d8461",
+  "3B": "#3e4f66",
+  "ATB": "#b5674a",
+  "AZ": "#a8996f",
+  "PB": "#8a7f72",
+  "otros": "#d9d4cb"
+ }
+}

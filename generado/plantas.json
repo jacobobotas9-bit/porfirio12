@@ -1,0 +1,41 @@
+{
+ "_nota": "Generado por exportar_edificio.py. z en metros (Blender, Z arriba); en el glTF es la y.",
+ "plantas": [
+  {
+   "id": "PB",
+   "corte": -0.3,
+   "st": 0.1,
+   "fs": 0.0
+  },
+  {
+   "id": "P1",
+   "corte": 2.62,
+   "st": 3.1,
+   "fs": 2.92
+  },
+  {
+   "id": "P2",
+   "corte": 5.75,
+   "st": 6.13,
+   "fs": 6.05
+  },
+  {
+   "id": "P3",
+   "corte": 8.78,
+   "st": 9.16,
+   "fs": 9.08
+  },
+  {
+   "id": "AT",
+   "corte": 11.78,
+   "st": 12.46,
+   "fs": 12.08
+  },
+  {
+   "id": "AZ",
+   "corte": 15.11,
+   "st": 15.86,
+   "fs": 15.41
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargando…</title>
+<!-- Plantilla de scripts/web/edificios/plantilla (montar_web.py la copia aquí): no editar en la carpeta de la obra.
+     Lo propio de cada edificio está en datos.json, generado/ e img/. El estilo, en css/tema.css. -->
+<meta name="theme-color" content="#110e0b">
+<!-- letra (2026-12-07): Cormorant Garamond para títulos y cifras, Hanken Grotesk para el texto (Google Fonts, licencia OFL) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/base.css?v=202612071727">
+<link rel="stylesheet" href="css/tema.css?v=202612071727">
+</head>
+<body>
+
+<header class="cabecera">
+  <a class="marca" href="#arriba" data-campo="edificio.nombre"></a>
+  <nav>
+    <a href="#tipos">Viviendas</a>
+    <a href="#comparativa">Comparar</a>
+    <a href="#ubicacion">Contacto</a>
+  </nav>
+</header>
+
+<main id="arriba">
+  <!-- Intro + despiece: una secuencia de fotogramas renderizados que avanza con el scroll -->
+  <section id="despiece" class="despiece">
+    <div class="pegajoso">
+      <canvas class="lienzo"></canvas>
+      <canvas class="resalte"></canvas>
+      <!-- portada: el titular y la frase salen de datos.json → portada (si no hay, el nombre y la dirección) -->
+      <div class="intro">
+        <p class="antetitulo" data-campo="edificio.direccion"></p>
+        <h1 data-campo="portada.titular" data-reserva="edificio.nombre"></h1>
+        <p class="intro-frase" data-campo="portada.frase"></p>
+        <div class="acciones">
+          <a class="accion principal" href="#tipos">Ver viviendas</a>
+          <a class="accion" href="#ubicacion">Solicitar información</a>
+        </div>
+      </div>
+      <div class="rotulo-vivienda" hidden></div>
+      <div class="leyenda" hidden></div>
+    </div>
+  </section>
+
+  <!-- relato: una idea que hila la página, en pasos de una frase y una cifra explicada (datos.json → relato) -->
+  <section id="relato" class="relato">
+    <div class="ancho relato-pasos"></div>
+  </section>
+
+  <section id="tipos" class="tipos">
+    <div class="ancho">
+      <p class="antetitulo aparece" data-campo="textos.tipos_antetitulo">Las viviendas</p>
+      <h2 class="aparece" data-campo="textos.tipos_titulo">Viviendas</h2>
+      <p class="entradilla" data-campo="edificio.descripcion"></p>
+      <ul class="lista-tipos"></ul>
+      <dl class="datos-edificio datos"></dl>
+    </div>
+  </section>
+
+  <section id="comparativa" class="comparativa">
+    <div class="ancho">
+      <p class="antetitulo aparece">De un vistazo</p>
+      <h2 class="aparece" data-campo="textos.comparativa_titulo">Comparativa</h2>
+      <div class="tabla-envoltorio"><table class="tabla-comparativa"></table></div>
+    </div>
+  </section>
+
+  <section id="video" class="video">
+    <div class="ancho">
+      <div class="hueco-video"></div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="cierre">
+    <div class="ancho">
+      <p class="antetitulo aparece">Información y visitas</p>
+      <h2 class="aparece" data-campo="textos.cierre_titulo" data-reserva="edificio.direccion"></h2>
+      <p class="contacto aparece" data-campo="contacto.linea"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-pagina">
+  <div class="ancho">
+    <span class="marca-pie" data-campo="edificio.nombre"></span>
+    <p data-campo="textos.aviso">Imágenes orientativas, sin valor contractual. Superficies según el proyecto básico; pueden ajustarse en el de ejecución.</p>
+  </div>
+</footer>
+
+<!-- Ficha de un tipo: se abre al pulsar una vivienda o un tipo -->
+<div class="ficha" hidden role="dialog" aria-modal="true">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <div class="ficha-contenido"></div>
+</div>
+
+<!-- Visor de renders a pantalla completa -->
+<div class="visor" hidden role="dialog" aria-modal="true">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <button class="anterior" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="siguiente" aria-label="Siguiente">›</button>
+</div>
+
+<!-- Visor del vídeo recorrido de una vivienda (se abre desde su ficha) -->
+<div class="visor-video" hidden role="dialog" aria-modal="true">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <figure><video controls playsinline preload="none"></video><figcaption></figcaption></figure>
+</div>
+
+<!-- Visor 360: panorámica equirectangular que se mira arrastrando (js/panorama.js, sin librerías) -->
+<div class="visor360" hidden role="dialog" aria-modal="true">
+  <canvas class="lienzo360"></canvas>
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <div class="barra360">
+    <p class="titulo360"></p>
+    <div class="salas360"></div>
+    <p class="pista360">Arrastra para mirar alrededor</p>
+  </div>
+</div>
+
+<script type="module" src="js/app.js?v=202612071727"></script>
+</body>
+</html>

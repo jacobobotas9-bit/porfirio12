@@ -1,0 +1,945 @@
+{
+ "_nota": "Generado por scripts/web/edificios/preparar_datos.py desde el DXF: no editar a mano.",
+ "viviendas": {
+  "1A": {
+   "id": "1A",
+   "nombre": "1º A",
+   "planta": "P1",
+   "tipo": "A",
+   "planta_nombre": "Planta 1ª",
+   "util": 43.3,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR A",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 25.91,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO A",
+     "nombre": "Dormitorio",
+     "m2": 13.68,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO A",
+     "nombre": "Baño",
+     "m2": 3.71,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/1A.svg"
+  },
+  "1B": {
+   "id": "1B",
+   "nombre": "1º B",
+   "planta": "P1",
+   "tipo": "B",
+   "planta_nombre": "Planta 1ª",
+   "util": 46.57,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR B",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 31.14,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO B",
+     "nombre": "Dormitorio",
+     "m2": 12.17,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO B",
+     "nombre": "Baño",
+     "m2": 3.26,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/1B.svg"
+  },
+  "1C": {
+   "id": "1C",
+   "nombre": "1º C",
+   "planta": "P1",
+   "tipo": "C",
+   "planta_nombre": "Planta 1ª",
+   "util": 42.15,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR C",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 26.36,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO C",
+     "nombre": "Dormitorio",
+     "m2": 12.49,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO C",
+     "nombre": "Baño",
+     "m2": 3.3,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/1C.svg"
+  },
+  "1D": {
+   "id": "1D",
+   "nombre": "1º D",
+   "planta": "P1",
+   "tipo": "D",
+   "planta_nombre": "Planta 1ª",
+   "util": 49.12,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR D",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 33.64,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO D",
+     "nombre": "Dormitorio",
+     "m2": 12.01,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO D",
+     "nombre": "Baño",
+     "m2": 3.47,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/1D.svg"
+  },
+  "2A": {
+   "id": "2A",
+   "nombre": "2º A",
+   "planta": "P2",
+   "tipo": "A",
+   "planta_nombre": "Planta 2ª",
+   "util": 43.3,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR A",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 25.91,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO A",
+     "nombre": "Dormitorio",
+     "m2": 13.68,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO A",
+     "nombre": "Baño",
+     "m2": 3.71,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/2A.svg"
+  },
+  "2B": {
+   "id": "2B",
+   "nombre": "2º B",
+   "planta": "P2",
+   "tipo": "B",
+   "planta_nombre": "Planta 2ª",
+   "util": 46.57,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR B",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 31.14,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO B",
+     "nombre": "Dormitorio",
+     "m2": 12.17,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO B",
+     "nombre": "Baño",
+     "m2": 3.26,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/2B.svg"
+  },
+  "2C": {
+   "id": "2C",
+   "nombre": "2º C",
+   "planta": "P2",
+   "tipo": "C",
+   "planta_nombre": "Planta 2ª",
+   "util": 42.15,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR C",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 26.36,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO C",
+     "nombre": "Dormitorio",
+     "m2": 12.49,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO C",
+     "nombre": "Baño",
+     "m2": 3.3,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/2C.svg"
+  },
+  "2D": {
+   "id": "2D",
+   "nombre": "2º D",
+   "planta": "P2",
+   "tipo": "D",
+   "planta_nombre": "Planta 2ª",
+   "util": 49.12,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR D",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 33.64,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO D",
+     "nombre": "Dormitorio",
+     "m2": 12.01,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO D",
+     "nombre": "Baño",
+     "m2": 3.47,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/2D.svg"
+  },
+  "3A": {
+   "id": "3A",
+   "nombre": "3º A",
+   "planta": "P3",
+   "tipo": "A",
+   "planta_nombre": "Planta 3ª",
+   "util": 39.79,
+   "exterior": 0,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 23.52,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO",
+     "nombre": "Dormitorio",
+     "m2": 12.65,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO",
+     "nombre": "Baño",
+     "m2": 3.62,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/3A.svg"
+  },
+  "3B": {
+   "id": "3B",
+   "nombre": "3º B",
+   "planta": "P3",
+   "tipo": "3B",
+   "planta_nombre": "Planta 3ª",
+   "util": 39.89,
+   "exterior": 10.18,
+   "dormitorios": 0,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "COMEDOR-DORMITORIO",
+     "nombre": "Salón-comedor-dormitorio",
+     "m2": 36.62,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO",
+     "nombre": "Baño",
+     "m2": 3.27,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [
+    {
+     "nombre_dxf": "TERRAZA DESCUBIERTA",
+     "nombre": "Terraza",
+     "m2": 10.18,
+     "fuente": "rótulo",
+     "exterior": true,
+     "computa": true
+    }
+   ],
+   "plano": "planos/3B.svg"
+  },
+  "3C": {
+   "id": "3C",
+   "nombre": "3º C",
+   "planta": "P3",
+   "tipo": "C",
+   "planta_nombre": "Planta 3ª",
+   "util": 41.86,
+   "exterior": 9.07,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 26.52,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO",
+     "nombre": "Dormitorio",
+     "m2": 12.0,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO",
+     "nombre": "Baño",
+     "m2": 3.34,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [
+    {
+     "nombre_dxf": "TERRAZA DESCUBIERTA",
+     "nombre": "Terraza",
+     "m2": 9.07,
+     "fuente": "rótulo",
+     "exterior": true,
+     "computa": true
+    }
+   ],
+   "plano": "planos/3C.svg"
+  },
+  "3D": {
+   "id": "3D",
+   "nombre": "3º D",
+   "planta": "P3",
+   "tipo": "3D",
+   "planta_nombre": "Planta 3ª",
+   "util": 40.03,
+   "exterior": 0,
+   "dormitorios": 0,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 36.56,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO",
+     "nombre": "Baño",
+     "m2": 3.47,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [],
+   "plano": "planos/3D.svg"
+  },
+  "ATA": {
+   "id": "ATA",
+   "nombre": "Ático A",
+   "planta": "AT",
+   "tipo": "ATA",
+   "planta_nombre": "Ático",
+   "util": 45.34,
+   "exterior": 41.37,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 27.1,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO",
+     "nombre": "Dormitorio",
+     "m2": 14.61,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO",
+     "nombre": "Baño",
+     "m2": 3.63,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [
+    {
+     "nombre_dxf": "TERRAZA DESCUBIERTA 4",
+     "nombre": "Terraza 4",
+     "m2": 41.37,
+     "fuente": "rótulo",
+     "exterior": true,
+     "computa": true
+    }
+   ],
+   "plano": "planos/ATA.svg"
+  },
+  "ATB": {
+   "id": "ATB",
+   "nombre": "Ático B",
+   "planta": "AT",
+   "tipo": "ATB",
+   "planta_nombre": "Ático",
+   "util": 45.04,
+   "exterior": 38.93,
+   "dormitorios": 1,
+   "banos": 1,
+   "estancias": [
+    {
+     "nombre_dxf": "ACCESO-COCINA-SALÓN COMEDOR",
+     "nombre": "Cocina-salón-comedor",
+     "m2": 26.44,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "DORMITORIO",
+     "nombre": "Dormitorio",
+     "m2": 14.41,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "BAÑO",
+     "nombre": "Baño",
+     "m2": 4.19,
+     "fuente": "rótulo",
+     "exterior": false,
+     "computa": true
+    }
+   ],
+   "exteriores": [
+    {
+     "nombre_dxf": "TERRAZA DESCUBIERTA 3",
+     "nombre": "Terraza 3",
+     "m2": 16.74,
+     "fuente": "rótulo",
+     "exterior": true,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "TERRAZA DESCUBIERTA 1",
+     "nombre": "Terraza 1",
+     "m2": 11.4,
+     "fuente": "rótulo",
+     "exterior": true,
+     "computa": true
+    },
+    {
+     "nombre_dxf": "TERRAZA DESCUBIERTA 2",
+     "nombre": "Terraza 2",
+     "m2": 10.79,
+     "fuente": "rótulo",
+     "exterior": true,
+     "computa": true
+    }
+   ],
+   "plano": "planos/ATB.svg"
+  }
+ },
+ "tipos": {
+  "D": {
+   "muestra": "2D",
+   "util": 49.12,
+   "util_rango": [
+    49.12,
+    49.12
+   ],
+   "exterior": 0,
+   "exterior_rango": [
+    0,
+    0
+   ],
+   "dormitorios": 1,
+   "banos": 1,
+   "plantas": [
+    "Planta 1ª",
+    "Planta 2ª"
+   ],
+   "viviendas": [
+    "1D",
+    "2D"
+   ],
+   "puntos": [
+    {
+     "imagen": "salon",
+     "pie": "Salón",
+     "camara": "Cam_D_salon",
+     "x": 8.05,
+     "y": 22.38,
+     "mira": [
+      1.0,
+      26.13
+     ]
+    },
+    {
+     "imagen": "balconeras",
+     "pie": "Salón hacia las balconeras",
+     "camara": "Cam_D_balconeras",
+     "x": 1.12,
+     "y": 22.62,
+     "mira": [
+      8.0,
+      24.3
+     ]
+    },
+    {
+     "imagen": "cocina",
+     "pie": "Cocina",
+     "camara": "Cam_D_cocina",
+     "x": 6.95,
+     "y": 17.1,
+     "mira": [
+      6.2,
+      22.5
+     ]
+    },
+    {
+     "imagen": "dormitorio",
+     "pie": "Dormitorio",
+     "camara": "Cam_D_dormitorio",
+     "x": 8.65,
+     "y": 21.65,
+     "mira": [
+      11.1,
+      24.6
+     ]
+    },
+    {
+     "imagen": "bano",
+     "pie": "Baño",
+     "camara": "Cam_D_bano",
+     "x": 8.48,
+     "y": 21.6,
+     "mira": [
+      8.48,
+      19.07
+     ]
+    }
+   ]
+  },
+  "ATB": {
+   "muestra": "ATB",
+   "util": 45.04,
+   "util_rango": [
+    45.04,
+    45.04
+   ],
+   "exterior": 38.93,
+   "exterior_rango": [
+    38.93,
+    38.93
+   ],
+   "dormitorios": 1,
+   "banos": 1,
+   "plantas": [
+    "Ático"
+   ],
+   "viviendas": [
+    "ATB"
+   ],
+   "puntos": [
+    {
+     "imagen": "salon",
+     "pie": "Salón",
+     "camara": "Cam_ATB_salon",
+     "x": 9.55,
+     "y": 17.0,
+     "mira": [
+      12.6,
+      20.2
+     ]
+    },
+    {
+     "imagen": "terraza",
+     "pie": "Terraza",
+     "camara": "Cam_ATB_terraza",
+     "x": 15.7,
+     "y": 17.0,
+     "mira": [
+      12.9,
+      20.5
+     ]
+    },
+    {
+     "imagen": "cocina",
+     "pie": "Cocina",
+     "camara": "Cam_ATB_cocina",
+     "x": 11.9,
+     "y": 19.0,
+     "mira": [
+      11.35,
+      21.9
+     ]
+    },
+    {
+     "imagen": "dormitorio",
+     "pie": "Dormitorio",
+     "camara": "Cam_ATB_dormitorio",
+     "x": 5.95,
+     "y": 22.0,
+     "mira": [
+      8.38,
+      23.76
+     ]
+    },
+    {
+     "imagen": "bano",
+     "pie": "Baño",
+     "camara": "Cam_ATB_bano",
+     "x": 6.65,
+     "y": 19.3,
+     "mira": [
+      6.4,
+      16.36
+     ]
+    }
+   ]
+  },
+  "3B": {
+   "muestra": "3B",
+   "util": 39.89,
+   "util_rango": [
+    39.89,
+    39.89
+   ],
+   "exterior": 10.18,
+   "exterior_rango": [
+    10.18,
+    10.18
+   ],
+   "dormitorios": 0,
+   "banos": 1,
+   "plantas": [
+    "Planta 3ª"
+   ],
+   "viviendas": [
+    "3B"
+   ],
+   "puntos": [
+    {
+     "imagen": "salon",
+     "pie": "Salón",
+     "camara": "Cam_3B_salon",
+     "x": 11.45,
+     "y": 6.45,
+     "mira": [
+      15.4,
+      3.7
+     ]
+    },
+    {
+     "imagen": "terraza",
+     "pie": "Terraza",
+     "camara": "Cam_3B_terraza",
+     "x": 15.6,
+     "y": 0.2,
+     "mira": [
+      12.9,
+      2.6
+     ]
+    },
+    {
+     "imagen": "cocina",
+     "pie": "Cocina",
+     "camara": "Cam_3B_cocina",
+     "x": 13.0,
+     "y": 5.0,
+     "mira": [
+      11.0,
+      2.4
+     ]
+    },
+    {
+     "imagen": "dormitorio",
+     "pie": "Zona de dormir",
+     "camara": "Cam_3B_dormitorio",
+     "x": 13.2,
+     "y": 8.4,
+     "mira": [
+      15.6,
+      10.4
+     ]
+    },
+    {
+     "imagen": "bano",
+     "pie": "Baño",
+     "camara": "Cam_3B_bano",
+     "x": 13.76,
+     "y": 7.96,
+     "mira": [
+      15.6,
+      6.75
+     ]
+    }
+   ]
+  },
+  "A": {
+   "muestra": "2A",
+   "util": 43.3,
+   "util_rango": [
+    39.79,
+    43.3
+   ],
+   "exterior": 0,
+   "exterior_rango": [
+    0,
+    0
+   ],
+   "dormitorios": 1,
+   "banos": 1,
+   "plantas": [
+    "Planta 1ª",
+    "Planta 2ª",
+    "Planta 3ª"
+   ],
+   "viviendas": [
+    "1A",
+    "2A",
+    "3A"
+   ],
+   "puntos": []
+  },
+  "B": {
+   "muestra": "2B",
+   "util": 46.57,
+   "util_rango": [
+    46.57,
+    46.57
+   ],
+   "exterior": 0,
+   "exterior_rango": [
+    0,
+    0
+   ],
+   "dormitorios": 1,
+   "banos": 1,
+   "plantas": [
+    "Planta 1ª",
+    "Planta 2ª"
+   ],
+   "viviendas": [
+    "1B",
+    "2B"
+   ],
+   "puntos": []
+  },
+  "C": {
+   "muestra": "2C",
+   "util": 42.15,
+   "util_rango": [
+    41.86,
+    42.15
+   ],
+   "exterior": 0,
+   "exterior_rango": [
+    0,
+    9.07
+   ],
+   "dormitorios": 1,
+   "banos": 1,
+   "plantas": [
+    "Planta 1ª",
+    "Planta 2ª",
+    "Planta 3ª"
+   ],
+   "viviendas": [
+    "1C",
+    "2C",
+    "3C"
+   ],
+   "puntos": []
+  },
+  "3D": {
+   "muestra": "3D",
+   "util": 40.03,
+   "util_rango": [
+    40.03,
+    40.03
+   ],
+   "exterior": 0,
+   "exterior_rango": [
+    0,
+    0
+   ],
+   "dormitorios": 0,
+   "banos": 1,
+   "plantas": [
+    "Planta 3ª"
+   ],
+   "viviendas": [
+    "3D"
+   ],
+   "puntos": []
+  },
+  "ATA": {
+   "muestra": "ATA",
+   "util": 45.34,
+   "util_rango": [
+    45.34,
+    45.34
+   ],
+   "exterior": 41.37,
+   "exterior_rango": [
+    41.37,
+    41.37
+   ],
+   "dormitorios": 1,
+   "banos": 1,
+   "plantas": [
+    "Ático"
+   ],
+   "viviendas": [
+    "ATA"
+   ],
+   "puntos": []
+  }
+ }
+}

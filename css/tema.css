@@ -1,0 +1,101 @@
+/* TEMA · oscuro, cálido y premium. Solo variables: la estructura está en base.css; los colores de cada obra, en su
+   tema_obra.css (lo genera scripts/web/edificios/paleta_obra.py, skill cromatismo, desde sus renders).
+   Historia: Jacobo, 2026-12-05 («un tono más oscuro… más premium… ni un recuadro cuadrado, todo con esquinas curvadas…
+   una tipografía más seria»); 2026-12-07 («más lujo… más acogedora… la caligrafía… más premium»), con el análisis de 24
+   webs de promotoras, agencias e interioristas de lujo (skill cromatismo, § Referencias): serif de remate fino a peso
+   medio para títulos y una grotesca limpia para el texto, cifras en la serif sin dígitos de máquina, un solo acento
+   escaso, sin sombras, mucho aire y pocas mayúsculas. */
+:root {
+  color-scheme: dark;
+  /* colores de reserva (los de cada obra los pisan) */
+  --fondo: #161311;
+  --fondo-hondo: #0e0c0a;
+  --superficie: #1f1b18;
+  --superficie-2: #29241f;
+  --tinta: #ece5da;
+  --tinta-2: #d2c8ba;
+  --tenue: #a69c8f;
+  --linea: rgba(236, 229, 218, .11);
+  --linea-fuerte: rgba(236, 229, 218, .22);
+  --acento: #b8946a;
+  --acento-suave: #4f4031;
+
+  /* letra: Cormorant Garamond (títulos y cifras) + Hanken Grotesk (texto), de Google Fonts en index.html */
+  --letra: "Hanken Grotesk", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --letra-titulo: "Cormorant Garamond", "Cormorant", "Sitka Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --peso-titulo: 500;
+  --peso-texto: 400;
+  --tracking-titulo: -0.015em;
+  --tracking-etiqueta: .16em;
+  --cuerpo: 1.0625rem;          /* 17 px */
+  --pequeno: .875rem;
+  --etiqueta: .72rem;
+  --dato: .8125rem;             /* el nombre de un dato (superficie, dormitorios…), sin mayúsculas */
+  --subtitulo: clamp(1.125rem, 1rem + .4vw, 1.3rem);
+  --cifra: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+  --titulo-intro: clamp(3rem, 2rem + 6vw, 8rem);
+  --titulo-portada: clamp(3rem, 2rem + 4.6vw, 6.4rem);
+  --titulo-relato: clamp(2.5rem, 1.7rem + 3.2vw, 4.75rem);
+  --cifra-relato: clamp(3rem, 2rem + 3.6vw, 5.5rem);
+  --aire-relato: clamp(7rem, 15vw, 13rem);
+  --titulo-seccion: clamp(2.5rem, 1.8rem + 2.8vw, 4.25rem);
+  --titulo-bloque: .72rem;
+  --medida: 36rem;              /* línea de texto cómoda */
+  --margen: clamp(1.25rem, 4vw, 3.5rem);
+  --hueco: clamp(1rem, 2vw, 1.75rem);
+  --aire: clamp(6rem, 12vw, 10.5rem);
+  --aire-ficha: clamp(2.5rem, 5vw, 4.5rem);
+  --radio: 24px;                /* nada en ángulo recto */
+  --radio-peque: 14px;
+  --alto-despiece: 520vh;
+
+  --cabecera-tinta: #ece5da;
+  --cabecera-mezcla: normal;
+  --cabecera-fondo: linear-gradient(to bottom, rgba(22, 19, 17, .78), rgba(22, 19, 17, 0));
+  --cabecera-solida: linear-gradient(to bottom, rgba(22, 19, 17, .94) 62%, rgba(22, 19, 17, 0));
+  --leyenda-fondo: rgba(22, 19, 17, .72);
+  --leyenda-tinta: #ece5da;
+  --boton-fondo: rgba(22, 19, 17, .74);
+  --boton-tinta: #ece5da;
+  --rotulo-fondo: rgba(22, 19, 17, .9);
+  --rotulo-tinta: #ece5da;
+  --velo: rgba(22, 19, 17, .82);   /* lo que queda fuera de la vivienda en el plano 3D: oscuro, no blanco */
+  --plano3d-filtro: brightness(.9) contrast(1.05) saturate(.95);
+  --punto: #ece5da;
+  --punto-halo: rgba(22, 19, 17, .55);
+  --sombra: none;               /* los planos se separan por el fondo o por una línea, no por sombras */
+}
+
+/* ---- tema_obra.css de la obra (gana sobre lo de arriba) ---- */
+/* TEMA · PORFIRIO 12 · «grafito y roble» (Jacobo, 2026-12-06) llevado a premium (Jacobo, 2026-12-07: «más lujo… más
+   acogedora… que se adapten los colores de la web al entorno»). La paleta la saca scripts/web/edificios/paleta_obra.py
+   (skill cromatismo) de los renders de la obra: fondo grafito tostado con el matiz del roble de la fachada, blanco roto
+   de las paredes y el roble como único acento (--acento_fijo "#c6a27a", el aprobado). Letra, escala y radios: css/tema.css. */
+
+/* paleta:inicio · generada por scripts/web/edificios/paleta_obra.py (skill cromatismo) desde los renders de la obra */
+:root {
+  --fondo: #110e0b;
+  --fondo-hondo: #090705;
+  --superficie: #1a1613;
+  --superficie-2: #24201b;
+  --tinta: #ece7e1;
+  --tinta-2: #d1c9c1;
+  --tenue: #918b84;
+  --acento: #c6a27a;
+  --acento-suave: #554635;
+  --linea: rgba(236, 231, 225, 0.11);
+  --linea-fuerte: rgba(236, 231, 225, 0.22);
+  --cabecera-tinta: #ece7e1;
+  --cabecera-fondo: linear-gradient(to bottom, rgba(17, 14, 11, 0.78), rgba(17, 14, 11, 0));
+  --cabecera-solida: linear-gradient(to bottom, rgba(17, 14, 11, 0.94) 62%, rgba(17, 14, 11, 0));
+  --leyenda-fondo: rgba(17, 14, 11, 0.72);
+  --leyenda-tinta: #ece7e1;
+  --boton-fondo: rgba(17, 14, 11, 0.74);
+  --boton-tinta: #ece7e1;
+  --rotulo-fondo: rgba(17, 14, 11, 0.9);
+  --rotulo-tinta: #ece7e1;
+  --velo: rgba(17, 14, 11, 0.82);
+  --punto: #ece7e1;
+  --punto-halo: rgba(17, 14, 11, 0.55);
+}
+/* paleta:fin */
