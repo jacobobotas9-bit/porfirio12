@@ -233,5 +233,11 @@
    }
   ]
  },
- "videos": {}
+ "videos": {
+  "ATB": {
+   "src": "img/video/ATB.mp4",
+   "pie": "Vídeo recorrido",
+   "poster": "img/video/ATB.webp"
+  }
+ }
 }
