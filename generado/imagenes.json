@@ -243,6 +243,11 @@
    "src": "img/video/ATB.mp4",
    "pie": "Vídeo recorrido",
    "poster": "img/video/ATB.webp"
+  },
+  "3B": {
+   "src": "img/video/3B.mp4",
+   "pie": "Vídeo recorrido",
+   "poster": "img/video/3B.webp"
   }
  }
 }
